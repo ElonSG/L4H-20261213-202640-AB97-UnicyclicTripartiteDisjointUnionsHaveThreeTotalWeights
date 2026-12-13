@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-202640-AB97-UnicyclicTripartiteDisjointUnionsHaveThreeTotalWeights",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e7b533b4e18d455da762c8bfa0c33d00769f7e842a88bf8c87a2887af873c6b1",
+      "source": {
+        "revision": "6fd647b51fe1dc03fc3633c7d31d4d4e751eb1bc",
+        "path": "README.md",
+        "sha256": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e",
+        "authors": [
+          "Gee-Choon Lau"
+        ],
+        "locator": "Page thirteen, Conjecture Three dot One, both sentences.",
+        "prior_credit": "Lau posed both assertions and proved the value three for specified families. Trureturing proved that the triangle with three leaves at each vertex has minimum four, refuting the connected assertion. Its one-member disjoint union is isomorphic to it and has the same minimum, refuting the union assertion."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the conjunction of the following two assertions from Lau’s conjecture.\n\n1. Every connected unicyclic tripartite graph $G$ satisfies $\\chi_{\\mathrm{lat}}(G)=3$.\n2. For every nonempty finite index set $I$ and every family $(G_i)_{i\\in I}$ of connected unicyclic tripartite graphs, the disjoint union satisfies\n   $$\\chi_{\\mathrm{lat}}\\!\\left(\\bigsqcup_{i\\in I}G_i\\right)=3.$$",
+          "title": "Lau’s conjecture on local antimagic total coloring of unicyclic tripartite graphs and their finite disjoint unions",
+          "value": "The conjecture asks whether having a single cycle and ordinary chromatic number three forces the same minimum for total-label weights. Its disjoint-union clause also asks for one labeling that attains the minimum across the entire union."
+        },
+        "zh": {
+          "statement": "证明或否证 Lau 猜想的以下两个断言所成的合取命题。\n\n1. 每个连通单圈三部图 $G$ 都满足 $\\chi_{\\mathrm{lat}}(G)=3$。\n2. 对任意非空有限指标集 $I$ 和任意一族连通单圈三部图 $(G_i)_{i\\in I}$，其不交并满足\n   $$\\chi_{\\mathrm{lat}}\\!\\left(\\bigsqcup_{i\\in I}G_i\\right)=3.$$",
+          "title": "Lau 关于单圈三部图及其有限不交并的局部反魔全色数猜想",
+          "value": "该猜想询问仅有一个圈且普通色数为三是否足以使局部反魔全标号的最少权重数也等于三。有限不交并的断言还要求用一个全标号在整个图上同时达到该最小值。"
+        }
+      }
+    }
+  }
 }
