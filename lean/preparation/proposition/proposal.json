@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graphs are finite, simple and loopless. Each graph in the connected class has exactly one cycle and ordinary chromatic number three. For a connected unicyclic graph this means that its unique cycle has odd length. The second assertion covers families with one or more members.",
+      "id": "graph-class",
+      "lean_fragment": "private def lauUnicyclicTripartite {α : Type} [Finite α] (G : SimpleGraph α) : Prop :=\n  (G.Connected ∧ Nat.card G.edgeSet = Nat.card α) ∧ G.chromaticNumber = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any graph $H$, a total labeling is a bijection $h\\colon V(H)\\sqcup E(H)\\to\\{1,\\ldots,|V(H)|+|E(H)|\\}$.",
+      "id": "total-labeling",
+      "lean_fragment": "private abbrev LauGraphLabeling {α : Type} (G : SimpleGraph α) :=\n  (α ⊕ G.edgeSet) ≃ Set.Icc (1 : ℕ) (Nat.card α + Nat.card G.edgeSet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight of a vertex $v$ is\n$$w_h(v)=h(v)+\\sum_{\\substack{e\\in E(H)\\\\v\\in e}}h(e).$$",
+      "id": "vertex-weight",
+      "lean_fragment": "private noncomputable def lauGraphWeight {α : Type} [Finite α] (G : SimpleGraph α)\n    (L : LauGraphLabeling G) (v : α) : ℕ := by\n  classical\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  exact (L (.inl v)).val +\n    ∑ e ∈ (univ : Finset G.edgeSet).filter (fun e => e.val ∈ G.incidenceSet v), (L (.inr e)).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The labeling is local antimagic if $w_h(u)\\ne w_h(v)$ for every edge $uv$.",
+      "id": "adjacent-weights",
+      "lean_fragment": "private def lauGraphLocal {α : Type} [Finite α] (G : SimpleGraph α)\n    (L : LauGraphLabeling G) : Prop :=\n  ∀ u v, G.Adj u v → lauGraphWeight G L u ≠ lauGraphWeight G L v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\chi_{\\mathrm{lat}}(H)$ is the minimum of $|\\{w_h(v):v\\in V(H)\\}|$ over these labelings.",
+      "id": "exact-minimum",
+      "lean_fragment": "private noncomputable def lauGraphCount {α : Type} [Finite α] (G : SimpleGraph α)\n    (L : LauGraphLabeling G) : ℕ := by\n  letI : Fintype α := Fintype.ofFinite α\n  exact (univ.image (lauGraphWeight G L)).card\n\nprivate def lauHasLATNumber {α : Type} [Finite α] (G : SimpleGraph α) (n : ℕ) : Prop :=\n  (∀ L : LauGraphLabeling G, lauGraphLocal G L → n ≤ lauGraphCount G L) ∧\n  ∃ L : LauGraphLabeling G, lauGraphLocal G L ∧ lauGraphCount G L = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a disjoint union, use one labeling on the whole graph.",
+      "id": "union-labeling",
+      "lean_fragment": "private def lauDisjointUnion {ι : Type} {β : ι → Type} (G : ∀ i, SimpleGraph (β i)) :\n    SimpleGraph (Σ i, β i) :=\n  ⨆ i, (G i).map (Function.Embedding.sigmaMk i)\n\ndef wishpool_target_prop : Prop :=\n  (∀ (α : Type) [Finite α] (G : SimpleGraph α),\n    lauUnicyclicTripartite G → lauHasLATNumber G 3) ∧\n  (∀ (ι : Type) [Finite ι] [Nonempty ι] (β : ι → Type) [∀ i, Finite (β i)]\n    (G : ∀ i, SimpleGraph (β i)),\n    (∀ i, lauUnicyclicTripartite (G i)) → lauHasLATNumber (lauDisjointUnion G) 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Every connected unicyclic tripartite graph $G$ satisfies $\\chi_{\\mathrm{lat}}(G)=3$.",
+      "id": "connected-assertion",
+      "lean_fragment": "  (∀ (α : Type) [Finite α] (G : SimpleGraph α),\n    lauUnicyclicTripartite G → lauHasLATNumber G 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every nonempty finite index set $I$ and every family $(G_i)_{i\\in I}$ of connected unicyclic tripartite graphs, the disjoint union satisfies\n   $$\\chi_{\\mathrm{lat}}\\!\\left(\\bigsqcup_{i\\in I}G_i\\right)=3.$$",
+      "id": "union-assertion",
+      "lean_fragment": "  (∀ (ι : Type) [Finite ι] [Nonempty ι] (β : ι → Type) [∀ i, Finite (β i)]\n    (G : ∀ i, SimpleGraph (β i)),\n    (∀ i, lauUnicyclicTripartite (G i)) → lauHasLATNumber (lauDisjointUnion G) 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the conjunction of the following two assertions from Lau’s conjecture.",
+      "id": "conjunction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ (α : Type) [Finite α] (G : SimpleGraph α),\n    lauUnicyclicTripartite G → lauHasLATNumber G 3) ∧\n  (∀ (ι : Type) [Finite ι] [Nonempty ι] (β : ι → Type) [∀ i, Finite (β i)]\n    (G : ∀ i, SimpleGraph (β i)),\n    (∀ i, lauUnicyclicTripartite (G i)) → lauHasLATNumber (lauDisjointUnion G) 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6fd647b51fe1dc03fc3633c7d31d4d4e751eb1bc",
+  "reading": {
+    "en": {
+      "contribution": "The target states both assertions and expresses each exact minimum by a universal lower bound and a labeling attaining it. In the union assertion, one bijection labels every vertex and edge of the entire nonempty finite union.",
+      "credit": "Gee-Choon Lau posed both assertions and established the value three for specified families. Trureturing showed that a triangle with three leaves at each vertex has minimum four, and carried that value to its one-member disjoint union.",
+      "motivation": "Lau’s constructions attain three distinct vertex weights in many graphs with pendant vertices. The conjecture asks whether one cycle and ordinary chromatic number three suffice, even when all components share a single total labeling.",
+      "statement": "Prove or disprove the conjunction of the following two assertions from Lau’s conjecture.\n\n1. Every connected unicyclic tripartite graph $G$ satisfies $\\chi_{\\mathrm{lat}}(G)=3$.\n2. For every nonempty finite index set $I$ and every family $(G_i)_{i\\in I}$ of connected unicyclic tripartite graphs, the disjoint union satisfies\n   $$\\chi_{\\mathrm{lat}}\\!\\left(\\bigsqcup_{i\\in I}G_i\\right)=3.$$",
+      "title": "Lau’s conjecture on local antimagic total coloring of unicyclic tripartite graphs and their finite disjoint unions"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原文两句。每个精确最小值都要求所有合规标号满足下界，并存在达到下界的标号。有限不交并的全部顶点和边由一个双射统一标号。",
+      "credit": "Gee-Choon Lau 提出两项断言，并证明若干构造族的局部反魔全色数为三。Trureturing 证明三角形每个顶点各接三片叶时最小值为四，并将该值传递到其单成员不交并。",
+      "motivation": "Lau 的构造使许多带悬挂顶点的图恰有三种不同顶点权重。猜想询问单圈和普通色数为三是否已足够，即使各分量需要共用一个全标号。",
+      "statement": "证明或否证 Lau 猜想的以下两个断言所成的合取命题。\n\n1. 每个连通单圈三部图 $G$ 都满足 $\\chi_{\\mathrm{lat}}(G)=3$。\n2. 对任意非空有限指标集 $I$ 和任意一族连通单圈三部图 $(G_i)_{i\\in I}$，其不交并满足\n   $$\\chi_{\\mathrm{lat}}\\!\\left(\\bigsqcup_{i\\in I}G_i\\right)=3.$$",
+      "title": "Lau 关于单圈三部图及其有限不交并的局部反魔全色数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-202640-AB97-UnicyclicTripartiteDisjointUnionsHaveThreeTotalWeights",
+  "review_scope": {
+    "boundary_cases": "Even-cycle unicyclic graphs are bipartite and excluded by the exact chromatic-number hypothesis. Triangles with or without leaves and one-member families remain in scope. The empty family is excluded.",
+    "correspondence": {
+      "conclusion": "Both assertions require the attained minimum of distinct vertex weights to be three, on the connected graph and on the whole disjoint union respectively.",
+      "correspondence": "The connected edge and vertex count criterion expresses a unique cycle. Inclusions into the tagged vertex type give the disjoint union, and the minimum predicate supplies both the lower bound and attainment.",
+      "definitions": "The formalization models a total labeling by a bijection from vertices and edges to consecutive natural labels. It uses incidence sums, adjacency inequalities and the cardinality of the vertex-weight image.",
+      "hypotheses": "The graph class is finite, simple, connected and unicyclic with ordinary chromatic number exactly three. The second clause applies this class test to every member of a nonempty finite family.",
+      "reviewer": "site-review-b9atrNpVMSdLcD-usIOlSWSgOu9BiiekUiwERppEFFs",
+      "scope": "The frozen proposition keeps both sentences in the positive direction as a conjunction. The nearby classification and exact-value questions on pages nine, twelve and thirteen have separate scopes.",
+      "source_statement": "Page thirteen of the first arXiv version gives both sentences of Conjecture Three dot One. Page one specifies the invariant and page twelve explains the connected and disconnected examples motivating the statement."
+    },
+    "dependencies": "The source uses the definitions on page one and the context on page twelve. The Lean target uses Mathlib graph and finite-set definitions. The fixed Trureturing counterexample is evidence for the solution and is credited independently.",
+    "domains": "Finite simple loopless graphs are represented by simple graphs on finite types. Each component has its own finite vertex type, and the family index type is finite and inhabited.",
+    "nonvacuity": "The triangle with three leaves on each vertex provides an eligible graph and its one-member family is also eligible. The formal minimum requires a labeling that attains the asserted count.",
+    "preparer": "site-publication-6fd647b51fe1dc03fc3633c7d31d4d4e751eb1bc",
+    "reviewer": "site-review-b9atrNpVMSdLcD-usIOlSWSgOu9BiiekUiwERppEFFs",
+    "source_sha256": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e",
+    "target_digest": "e7b533b4e18d455da762c8bfa0c33d00769f7e842a88bf8c87a2887af873c6b1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gee-Choon Lau"
+    ],
+    "locator": "Page thirteen, Conjecture Three dot One, both sentences.",
+    "path": "README.md",
+    "prior_credit": "Lau posed both assertions and proved the value three for specified families. Trureturing proved that the triangle with three leaves at each vertex has minimum four, refuting the connected assertion. Its one-member disjoint union is isomorphic to it and has the same minimum, refuting the union assertion.",
+    "revision": "6fd647b51fe1dc03fc3633c7d31d4d4e751eb1bc",
+    "sha256": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e"
+  },
+  "source_digest": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e",
+  "sources": {
+    "README.md": {
+      "sha256": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\nprivate abbrev LauGraphLabeling {α : Type} (G : SimpleGraph α) :=\n  (α ⊕ G.edgeSet) ≃ Set.Icc (1 : ℕ) (Nat.card α + Nat.card G.edgeSet)\n\nprivate noncomputable def lauGraphWeight {α : Type} [Finite α] (G : SimpleGraph α)\n    (L : LauGraphLabeling G) (v : α) : ℕ := by\n  classical\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  exact (L (.inl v)).val +\n    ∑ e ∈ (univ : Finset G.edgeSet).filter (fun e => e.val ∈ G.incidenceSet v), (L (.inr e)).val\n\nprivate def lauGraphLocal {α : Type} [Finite α] (G : SimpleGraph α)\n    (L : LauGraphLabeling G) : Prop :=\n  ∀ u v, G.Adj u v → lauGraphWeight G L u ≠ lauGraphWeight G L v\n\nprivate noncomputable def lauGraphCount {α : Type} [Finite α] (G : SimpleGraph α)\n    (L : LauGraphLabeling G) : ℕ := by\n  letI : Fintype α := Fintype.ofFinite α\n  exact (univ.image (lauGraphWeight G L)).card\n\nprivate def lauHasLATNumber {α : Type} [Finite α] (G : SimpleGraph α) (n : ℕ) : Prop :=\n  (∀ L : LauGraphLabeling G, lauGraphLocal G L → n ≤ lauGraphCount G L) ∧\n  ∃ L : LauGraphLabeling G, lauGraphLocal G L ∧ lauGraphCount G L = n\n\nprivate def lauUnicyclicTripartite {α : Type} [Finite α] (G : SimpleGraph α) : Prop :=\n  (G.Connected ∧ Nat.card G.edgeSet = Nat.card α) ∧ G.chromaticNumber = 3\n\nprivate def lauDisjointUnion {ι : Type} {β : ι → Type} (G : ∀ i, SimpleGraph (β i)) :\n    SimpleGraph (Σ i, β i) :=\n  ⨆ i, (G i).map (Function.Embedding.sigmaMk i)\n\ndef wishpool_target_prop : Prop :=\n  (∀ (α : Type) [Finite α] (G : SimpleGraph α),\n    lauUnicyclicTripartite G → lauHasLATNumber G 3) ∧\n  (∀ (ι : Type) [Finite ι] [Nonempty ι] (β : ι → Type) [∀ i, Finite (β i)]\n    (G : ∀ i, SimpleGraph (β i)),\n    (∀ i, lauUnicyclicTripartite (G i)) → lauHasLATNumber (lauDisjointUnion G) 3)\n",
+    "state": "preparing",
+    "target_digest": "e7b533b4e18d455da762c8bfa0c33d00769f7e842a88bf8c87a2887af873c6b1"
+  },
+  "target_id": "proposition"
+}
