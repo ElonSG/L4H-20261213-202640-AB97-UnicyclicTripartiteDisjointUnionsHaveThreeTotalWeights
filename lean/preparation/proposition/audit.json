@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An even cycle with trees attached is bipartite and fails the chromatic-number condition. A triangle without pendant vertices qualifies, since neither sentence requires leaves.",
+      "clause": "graph-class",
+      "conclusion": "The predicate recognizes the graph class Lau calls connected unicyclic tripartite. An odd unique cycle has chromatic number three, and attached trees extend its coloring.",
+      "definitions": "For a finite connected simple graph, removing the edges of a spanning tree leaves exactly one edge precisely when the edge and vertex counts agree. That edge produces the unique cycle.",
+      "dependencies": "This correspondence uses the finite connected graph criterion for one cycle and Mathlib ordinary chromatic number. The paper separates bipartite cases from odd-cycle tripartite cases.",
+      "hypotheses": "The vertex type is finite, SimpleGraph gives a symmetric irreflexive adjacency relation, connectedness is explicit, and the ordinary chromatic number must be exactly three.",
+      "nonvacuity": "The triangle and the fixed counterexample with three leaves attached to each triangle vertex both satisfy the stated class requirements.",
+      "quantifiers": "The class predicate is applied to every finite connected graph in the first sentence and separately to every member of the family in the second sentence.",
+      "scope_and_credit": "Lau supplied the graph class on pages twelve and thirteen. The finite edge count condition is its Lean representation, and the counterexample is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two summands keep vertex labels and edge labels on distinct objects with a shared range. The labels one and the total object count are both included.",
+      "clause": "total-labeling",
+      "conclusion": "Each vertex or edge receives one natural label and each natural number in the specified interval occurs exactly once, as required on page one.",
+      "definitions": "Lean takes a type sum of vertices and edges and uses an equivalence with the inclusive natural interval beginning at one and ending at the sum of their cardinalities.",
+      "dependencies": "The representation uses Mathlib edge sets, finite cardinalities, natural intervals and equivalences. No assumptions on label ordering enter this definition.",
+      "hypotheses": "The graphs in both assertions have finite vertex and edge types. Simplicity and absence of loops are inherited from SimpleGraph.",
+      "nonvacuity": "The finite type sum has cardinality equal to the size of the inclusive interval, so the type of total bijections has members for these graphs.",
+      "quantifiers": "The definition of a labeling applies to each graph under consideration, including the entire graph built from a family of components.",
+      "scope_and_credit": "The interval and bijectivity are the total labeling convention in Lau’s Introduction. The edge-only labeling discussed there defines a different parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf receives its vertex label and the label of its single incident edge. At an isolated vertex the finite sum is zero.",
+      "clause": "vertex-weight",
+      "conclusion": "The resulting natural number is exactly the vertex label plus the sum over all edges incident to that vertex, matching the weight formula on page one.",
+      "definitions": "The first summand takes the vertex label. The finite sum filters the graph edge set by membership in the incidence set at that vertex and adds each retained edge label.",
+      "dependencies": "Mathlib incidence sets on simple graphs account for unordered edges. The finite sum enumerates each incident edge once.",
+      "hypotheses": "The vertex belongs to the graph vertex type, the graph is finite and the vertex and edge labels come from the same bijection.",
+      "nonvacuity": "The definition applies at both a cycle vertex and a leaf of the registered counterexample, which have different incidence sets.",
+      "quantifiers": "The vertex-weight formula applies to every vertex of a finite graph and to any total labeling of that graph.",
+      "scope_and_credit": "This is Lau’s total vertex weight. It is used for each local comparison and for counting the distinct values in the entire graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices in different components and nonadjacent vertices in the same component are allowed to share a weight.",
+      "clause": "adjacent-weights",
+      "conclusion": "A labeling is local antimagic exactly when it assigns distinct weights to the endpoints of each edge, inducing a proper coloring by weight.",
+      "definitions": "The adjacency implication compares the two natural weights defined by the same total labeling and the corresponding incidence sums.",
+      "dependencies": "The comparison uses SimpleGraph adjacency and the total vertex-weight function. A proper coloring by weight supplies the ordinary chromatic lower bound.",
+      "hypotheses": "The comparisons run over the edges of the graph with a finite vertex type and a single given total labeling.",
+      "nonvacuity": "Every admissible component contains a cycle, so adjacency imposes substantive inequalities. The fixed example has a compliant labeling with four weights.",
+      "quantifiers": "Lean quantifies over both vertices of the graph and imposes the weight inequality for every adjacent pair, in either vertex order.",
+      "scope_and_credit": "The local condition is Lau’s definition on page one. The connected and disjoint-union assertions use the same condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A labeling with four weights alone gives an upper bound of four. The separate lower bound of four in the registered counterexample establishes its exact value.",
+      "clause": "exact-minimum",
+      "conclusion": "The lower bound and an attaining labeling together express equality to the minimum in the paper. They provide the two proof obligations for an asserted value.",
+      "definitions": "Taking the finite image of the vertex-weight function and then its cardinality counts each distinct weight exactly once.",
+      "dependencies": "The minimum uses the image cardinality and the local condition. Lau also notes that the induced proper coloring yields the ordinary chromatic lower bound.",
+      "hypotheses": "The minima range over total bijections satisfying the adjacent-weight inequalities. Both conjecture clauses specialize the value in this definition to three.",
+      "nonvacuity": "The existential obligation requires a compliant labeling even if the universal lower bound alone would hold vacuously.",
+      "quantifiers": "Every compliant total labeling is subject to the lower bound, and some compliant total labeling must attain the proposed minimum.",
+      "scope_and_credit": "The minimum is Lau’s invariant from page one. Trureturing’s lower and upper bounds for one graph give the later counterexample to the proposed value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertex names in two components stay distinct because of their tags. For a one-member family the tagged graph is isomorphic to the member.",
+      "clause": "union-labeling",
+      "conclusion": "A single total labeling uses all vertices and edges of the union. Its weight image counts a weight shared by different components once.",
+      "definitions": "The dependent sum tags each member vertex by its index. The supremum of mapped component graphs includes exactly their internal edges, and the labeling range is computed from the union.",
+      "dependencies": "This uses the dependent-sum vertex type, the component injections, the supremum of simple graphs, and the preceding exact-minimum predicate on the resulting graph.",
+      "hypotheses": "All members are connected unicyclic graphs of ordinary chromatic number three. The union need not itself be connected.",
+      "nonvacuity": "There are both singleton and multiple-member families, for example one triangle or a pair of tagged triangles.",
+      "quantifiers": "For each finite nonempty family the construction includes every member graph, with an independent finite vertex type attached to each index.",
+      "scope_and_credit": "Lau’s second sentence applies the invariant to the whole graph. Trureturing records isomorphism transport for the one-member case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes the triangle and odd cycles with attached trees of arbitrary shape. Bipartite unicyclic graphs are outside this quantifier.",
+      "clause": "connected-assertion",
+      "conclusion": "The first conjunct says that every such graph has minimum three. An eligible graph with minimum four disproves that universal assertion.",
+      "definitions": "The class predicate uses connectedness, equal cardinalities of edges and vertices, and ordinary chromatic number three. The conclusion specifies an attained labeling minimum.",
+      "dependencies": "The conjunct invokes the class predicate and the minimum predicate with its lower bound and attaining labeling, both on the original connected graph.",
+      "hypotheses": "The graph is finite, simple, connected and unicyclic with ordinary chromatic number exactly three. No lower bound on the number of leaves is imposed.",
+      "nonvacuity": "The registered triangle with three leaves at each vertex satisfies the class predicate and has an attaining labeling at four weights.",
+      "quantifiers": "The first sentence ranges over every finite vertex type and every simple graph satisfying the connected unicyclic tripartite predicate.",
+      "scope_and_credit": "The statement is Lau’s first sentence on page thirteen. Trureturing later established class membership and exact minimum four for the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is permitted. The empty index type is excluded because the original discussion concerns graphs having components of the specified kind, and the empty graph has zero weights.",
+      "clause": "union-assertion",
+      "conclusion": "The second conjunct says that the union has minimum three. A one-member union with minimum four supplies a counterexample within the stated domain.",
+      "definitions": "Disjoint union uses the dependent sum of the vertex types with edges internal to the summands. The minimum is evaluated on that single graph.",
+      "dependencies": "This conjunct uses finiteness of the index type and of every vertex type, the component predicate and the union graph, followed by the exact-minimum predicate.",
+      "hypotheses": "The family has at least one member and each member satisfies the same connected unicyclic tripartite predicate as in the first clause.",
+      "nonvacuity": "The one-member family with Trureturing’s graph satisfies every hypothesis, including the nonempty-index requirement, and has exact minimum four.",
+      "quantifiers": "The second sentence ranges over every nonempty finite index type and every family of graphs on possibly different finite vertex types with membership at every index.",
+      "scope_and_credit": "Lau’s second sentence generalizes from connected graphs to finite unions. Trureturing transported the minimum of the counterexample to its one-member union.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-member union recovers the connected graph up to isomorphism. Componentwise labelings alone do not supply the joint bijection required in the second conjunct.",
+      "clause": "conjunction",
+      "conclusion": "Proving the conjunction requires both assertions. A counterexample to either universal assertion suffices to derive the negation of the conjunction.",
+      "definitions": "Lean forms a conjunction of the two positive statements about exact minima. Proof and disproof refer to this proposition and to its logical negation.",
+      "dependencies": "The formal target combines the two exact-minimum conclusions through conjunction. The cited solution uses the first projection and the counterexample’s lower bound.",
+      "hypotheses": "The class restrictions apply to the connected graph of the first conjunct and to each component of the second conjunct.",
+      "nonvacuity": "The connected counterexample and its nonempty one-member union exhibit actual eligible inputs for the separate universal assertions.",
+      "quantifiers": "The two universal assertions have separate domains. The first quantifies over a graph and the second quantifies over a nonempty finite family of graphs.",
+      "scope_and_credit": "The proposal retains both sentences of Lau’s original conjecture. The later Trureturing declaration establishes the counterexample and has the separate prior-solution reference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63c2c8423710d4c878aeb9ac89a6066efc5e38228b9ed207874669824e2e8385",
+  "repository": "lean4human/L4H-20261213-202640-AB97-UnicyclicTripartiteDisjointUnionsHaveThreeTotalWeights",
+  "reviewer_operation": "site-review-b9atrNpVMSdLcD-usIOlSWSgOu9BiiekUiwERppEFFs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two sentences on page thirteen are checked as separate universal clauses and together as a positive conjunction. The page-one total labeling, vertex weight, adjacency condition and exact minimum are each anchored to the frozen manuscript and Lean. The connected unicyclic tripartite criterion and the single labeling on the nonempty finite union account for the class and union conditions. The separate numbered questions in the surrounding text ask for other values, classifications or families.",
+  "source_digest": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e",
+  "target_id": "proposition"
+}

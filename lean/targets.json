@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e7b533b4e18d455da762c8bfa0c33d00769f7e842a88bf8c87a2887af873c6b1",
-      "source": {
-        "revision": "6fd647b51fe1dc03fc3633c7d31d4d4e751eb1bc",
-        "path": "README.md",
-        "sha256": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e",
-        "authors": [
-          "Gee-Choon Lau"
-        ],
-        "locator": "Page thirteen, Conjecture Three dot One, both sentences.",
-        "prior_credit": "Lau posed both assertions and proved the value three for specified families. Trureturing proved that the triangle with three leaves at each vertex has minimum four, refuting the connected assertion. Its one-member disjoint union is isomorphic to it and has the same minimum, refuting the union assertion."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove the conjunction of the following two assertions from Lau’s conjecture.\n\n1. Every connected unicyclic tripartite graph $G$ satisfies $\\chi_{\\mathrm{lat}}(G)=3$.\n2. For every nonempty finite index set $I$ and every family $(G_i)_{i\\in I}$ of connected unicyclic tripartite graphs, the disjoint union satisfies\n   $$\\chi_{\\mathrm{lat}}\\!\\left(\\bigsqcup_{i\\in I}G_i\\right)=3.$$",
@@ -35,7 +23,43 @@
           "title": "Lau 关于单圈三部图及其有限不交并的局部反魔全色数猜想",
           "value": "该猜想询问仅有一个圈且普通色数为三是否足以使局部反魔全标号的最少权重数也等于三。有限不交并的断言还要求用一个全标号在整个图上同时达到该最小值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Even-cycle unicyclic graphs are bipartite and excluded by the exact chromatic-number hypothesis. Triangles with or without leaves and one-member families remain in scope. The empty family is excluded.",
+        "correspondence": {
+          "conclusion": "Both assertions require the attained minimum of distinct vertex weights to be three, on the connected graph and on the whole disjoint union respectively.",
+          "correspondence": "The connected edge and vertex count criterion expresses a unique cycle. Inclusions into the tagged vertex type give the disjoint union, and the minimum predicate supplies both the lower bound and attainment.",
+          "definitions": "The formalization models a total labeling by a bijection from vertices and edges to consecutive natural labels. It uses incidence sums, adjacency inequalities and the cardinality of the vertex-weight image.",
+          "hypotheses": "The graph class is finite, simple, connected and unicyclic with ordinary chromatic number exactly three. The second clause applies this class test to every member of a nonempty finite family.",
+          "reviewer": "site-review-b9atrNpVMSdLcD-usIOlSWSgOu9BiiekUiwERppEFFs",
+          "scope": "The frozen proposition keeps both sentences in the positive direction as a conjunction. The nearby classification and exact-value questions on pages nine, twelve and thirteen have separate scopes.",
+          "source_statement": "Page thirteen of the first arXiv version gives both sentences of Conjecture Three dot One. Page one specifies the invariant and page twelve explains the connected and disconnected examples motivating the statement."
+        },
+        "dependencies": "The source uses the definitions on page one and the context on page twelve. The Lean target uses Mathlib graph and finite-set definitions. The fixed Trureturing counterexample is evidence for the solution and is credited independently.",
+        "domains": "Finite simple loopless graphs are represented by simple graphs on finite types. Each component has its own finite vertex type, and the family index type is finite and inhabited.",
+        "evidence": {
+          "audit_sha256": "eae30f4544ec1f752c402d7500a24ee19868a22354cf53bce162098e41168084",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63c2c8423710d4c878aeb9ac89a6066efc5e38228b9ed207874669824e2e8385"
+        },
+        "nonvacuity": "The triangle with three leaves on each vertex provides an eligible graph and its one-member family is also eligible. The formal minimum requires a labeling that attains the asserted count.",
+        "preparer": "site-publication-6fd647b51fe1dc03fc3633c7d31d4d4e751eb1bc",
+        "reviewer": "site-review-b9atrNpVMSdLcD-usIOlSWSgOu9BiiekUiwERppEFFs",
+        "source_sha256": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e",
+        "target_digest": "e7b533b4e18d455da762c8bfa0c33d00769f7e842a88bf8c87a2887af873c6b1"
+      },
+      "source": {
+        "authors": [
+          "Gee-Choon Lau"
+        ],
+        "locator": "Page thirteen, Conjecture Three dot One, both sentences.",
+        "path": "README.md",
+        "prior_credit": "Lau posed both assertions and proved the value three for specified families. Trureturing proved that the triangle with three leaves at each vertex has minimum four, refuting the connected assertion. Its one-member disjoint union is isomorphic to it and has the same minimum, refuting the union assertion.",
+        "revision": "6fd647b51fe1dc03fc3633c7d31d4d4e751eb1bc",
+        "sha256": "21f3153fdc95a0c8525d793c0f7ba48beff2dadf16714b051baed36538ddaf0e"
+      },
+      "state": "ready",
+      "target_digest": "e7b533b4e18d455da762c8bfa0c33d00769f7e842a88bf8c87a2887af873c6b1"
     }
   }
 }
